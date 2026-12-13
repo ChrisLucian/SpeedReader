@@ -1,12 +1,16 @@
 """Pick a voice that can read the text's language (by writing system)."""
 import re
 
-KANA = re.compile('[぀-ヿ]')
+SCRIPT_LOCALES = [
+    (re.compile('[぀-ヿ]'), 'jajp'),
+    (re.compile('[가-힯]'), 'kokr'),
+]
 
 
 def voice_for_text(text, voices):
     """Return the id of an installed voice for ``text``'s language, or None
     to keep the user's chosen voice."""
-    if not KANA.search(text):
+    locale = next((loc for script, loc in SCRIPT_LOCALES if script.search(text)), None)
+    if locale is None:
         return None
-    return next((voice_id for voice_id, _ in voices if 'jajp' in voice_id.lower().replace('-', '')), None)
+    return next((voice_id for voice_id, _ in voices if locale in voice_id.lower().replace('-', '')), None)
