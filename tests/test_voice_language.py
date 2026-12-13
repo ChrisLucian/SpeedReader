@@ -24,6 +24,12 @@ def test_sapi_style_japanese_voice_id_matches():
     assert voice_for_text('こんにちは', [ZIRA, sapi]) == sapi[0]
 
 
+def test_korean_voice_picked_for_hangul_text():
+    heami = (r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech_OneCore\Voices\Tokens\MSTTS_V110_koKR_HeamiM',
+             'Microsoft Heami')
+    assert voice_for_text('안녕하세요', [ZIRA, HARUKA, heami]) == heami[0]
+
+
 def test_speak_on_thread_uses_japanese_voice_for_japanese_text(frame):
     from unittest.mock import Mock
     frame.voices = [ZIRA, HARUKA]
