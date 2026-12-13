@@ -4,6 +4,7 @@ import re
 SCRIPT_LOCALES = [
     (re.compile('[぀-ヿ]'), 'jajp'),
     (re.compile('[가-힯]'), 'kokr'),
+    (re.compile('[一-鿿]'), 'zhcn'),
 ]
 
 
