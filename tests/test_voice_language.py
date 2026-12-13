@@ -16,3 +16,11 @@ def test_no_voice_override_for_english_text():
 
 def test_no_override_when_no_japanese_voice_installed():
     assert voice_for_text('こんにちは', [ZIRA]) is None
+
+
+def test_speak_on_thread_uses_japanese_voice_for_japanese_text(frame):
+    from unittest.mock import Mock
+    frame.voices = [ZIRA, HARUKA]
+    frame.speech = Mock()
+    frame.speak_on_thread(500, 'こんにちは')
+    assert frame.speech.speak.call_args.kwargs['voice'] == HARUKA[0]
