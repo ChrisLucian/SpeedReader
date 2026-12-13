@@ -79,6 +79,13 @@ def test_preprocess_replaces_very_long_token():
     assert 'Ab9_' not in out
 
 
+def test_preprocess_keeps_long_japanese_sentence():
+    # Japanese has no spaces between words; a sentence is not a hash/path.
+    sentence = 'こんにちは、素敵な皆さん、時間が経つのは早いですね。すぐにリトリートに再参加することを楽しみにしています。'
+    assert len(sentence) >= 40
+    assert preprocess_text(sentence) == sentence
+
+
 def test_preprocess_keeps_plain_numbers():
     text = 'pay 1250000 by 20261010'
     assert preprocess_text(text) == text
