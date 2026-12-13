@@ -9,4 +9,4 @@ def voice_for_text(text, voices):
     to keep the user's chosen voice."""
     if not KANA.search(text):
         return None
-    return next(voice_id for voice_id, _ in voices if 'jajp' in voice_id.lower())
+    return next((voice_id for voice_id, _ in voices if 'jajp' in voice_id.lower()), None)
