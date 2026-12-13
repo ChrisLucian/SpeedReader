@@ -15,6 +15,7 @@ from Core.reading_position import time_left_text
 from Core.ui_dispatch import CallbackQueue
 from Core.config import load_mcp_config, load_speech_engine_name, load_ui_wpm, save_ui_wpm, valid_wpm
 from Core.text_processing import preprocess_text, word_window, highlight_indices
+from Core.voice_language import voice_for_text
 from Core.voice_registry import VoiceRegistry
 from Core.theme import load_ui_theme, palette, save_ui_theme, text_style, toggled
 from Frames import dialogs
@@ -467,7 +468,8 @@ class MainFrame(AgentSpeechMixin, SpeedTrainingMixin, SessionMemoryMixin, Shortc
         return self.speech_session_id
 
     def speak_on_thread(self, speech_speed, spoken_text, interrupt=False, name=None):
-        self.speech.speak(spoken_text, speech_speed, interrupt=interrupt, name=name)
+        self.speech.speak(spoken_text, speech_speed, voice=voice_for_text(spoken_text, self.voices),
+                          interrupt=interrupt, name=name)
 
 
 TAG_CURRENT_WORD = "current word"
