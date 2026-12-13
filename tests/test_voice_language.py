@@ -1,0 +1,10 @@
+from Core.voice_language import voice_for_text
+
+ZIRA = (r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech_OneCore\Voices\Tokens\MSTTS_V110_enUS_ZiraM',
+        'Microsoft Zira')
+HARUKA = (r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech_OneCore\Voices\Tokens\MSTTS_V110_jaJP_HarukaM',
+          'Microsoft Haruka')
+
+
+def test_japanese_voice_picked_for_japanese_text():
+    assert voice_for_text('こんにちは、皆さん', [ZIRA, HARUKA]) == HARUKA[0]
