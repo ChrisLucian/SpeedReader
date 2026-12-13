@@ -8,3 +8,7 @@ HARUKA = (r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech_OneCore\Voices\Tokens\M
 
 def test_japanese_voice_picked_for_japanese_text():
     assert voice_for_text('こんにちは、皆さん', [ZIRA, HARUKA]) == HARUKA[0]
+
+
+def test_no_voice_override_for_english_text():
+    assert voice_for_text('hello world', [ZIRA, HARUKA]) is None
