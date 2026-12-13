@@ -1,11 +1,13 @@
-## SpeedReader v0.10.0
+## SpeedReader v0.11.0
 
-### Changed
-- **AI agents now start SpeedReader's voice server themselves (MCP over stdio).** Agents no longer need the SpeedReader window open, and they no longer fail with "connection refused" when it is closed. Agent speech still follows the speed you last set in the app.
-- The **Server…** button and the `mcp.enabled` / `host` / `port` settings are gone; nothing listens on a network port any more. To let an agent speak, register `mcp_server.py` from a Python checkout (see the README's *MCP server* section). The EXE itself can't serve stdio.
+### Added
+- **Japanese, Korean and Chinese text is read in a matching voice automatically.** When your text has kana, Hangul or Chinese characters and a voice for that language is installed, SpeedReader uses it for that reading. Other text keeps your chosen voice. To add a voice, open Windows **Settings → Time & language → Speech → Add voices** (for example 日本語), then restart SpeedReader.
+
+### Fixed
+- Long Japanese and Chinese sentences are no longer replaced with "[long text]". Those languages don't put spaces between words, so a sentence looked like one long token.
 
 ### Install
-1. `winget install ChrisLucian.SpeedReader`, or download `SpeedReader-v0.10.0-win-x64.zip` and verify it against `SpeedReader-v0.10.0-win-x64.zip.sha256`.
+1. `winget install ChrisLucian.SpeedReader`, or download `SpeedReader-v0.11.0-win-x64.zip` and verify it against `SpeedReader-v0.11.0-win-x64.zip.sha256`.
 2. Extract and run `SpeedReader\SpeedReader.exe`.
 3. A brand-new certificate may still show a SmartScreen prompt on download until it builds reputation: **More info → Run anyway**.
 
