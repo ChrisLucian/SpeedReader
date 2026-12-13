@@ -18,6 +18,12 @@ def test_no_override_when_no_japanese_voice_installed():
     assert voice_for_text('こんにちは', [ZIRA]) is None
 
 
+def test_sapi_style_japanese_voice_id_matches():
+    sapi = (r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech\Voices\Tokens\TTS_MS_JA-JP_HARUKA_11.0',
+            'Microsoft Haruka Desktop - Japanese')
+    assert voice_for_text('こんにちは', [ZIRA, sapi]) == sapi[0]
+
+
 def test_speak_on_thread_uses_japanese_voice_for_japanese_text(frame):
     from unittest.mock import Mock
     frame.voices = [ZIRA, HARUKA]
