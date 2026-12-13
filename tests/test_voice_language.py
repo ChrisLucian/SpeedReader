@@ -12,3 +12,7 @@ def test_japanese_voice_picked_for_japanese_text():
 
 def test_no_voice_override_for_english_text():
     assert voice_for_text('hello world', [ZIRA, HARUKA]) is None
+
+
+def test_no_override_when_no_japanese_voice_installed():
+    assert voice_for_text('こんにちは', [ZIRA]) is None
