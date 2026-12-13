@@ -2,6 +2,10 @@ import re
 
 from Core.markdown_text import looks_like_markdown, strip_markdown
 
+# Japanese/Chinese/Korean scripts write sentences without spaces; never
+# mistake them for one unbroken token (hash, path) and drop them.
+CJK = '　-ヿ㐀-鿿가-힯豈-﫿＀-￯'
+
 PLACEHOLDERS = [
     (re.compile(r'```.*?```'), '[code]'),
     (re.compile(r'http\S+'), '[URL]'),
@@ -9,7 +13,7 @@ PLACEHOLDERS = [
     (re.compile(r'(?<![\w.+-])[\w.+-]{1,64}@[\w-]+(?:\.[\w-]+)+'), '[email]'),
     (re.compile(r'\b[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}\b'), '[ID]'),
     (re.compile(r'\b(?=[a-fA-F]*\d)(?=\d*[a-fA-F])[0-9a-fA-F]{7,}\b'), '[hash]'),
-    (re.compile(r'\S{40,}'), '[long text]'),
+    (re.compile(r'[^\s{}]{{40,}}'.format(CJK)), '[long text]'),
 ]
 
 
