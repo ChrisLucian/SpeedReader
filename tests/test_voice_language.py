@@ -30,6 +30,12 @@ def test_korean_voice_picked_for_hangul_text():
     assert voice_for_text('안녕하세요', [ZIRA, HARUKA, heami]) == heami[0]
 
 
+def test_chinese_voice_picked_for_han_text_without_kana():
+    huihui = (r'HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech_OneCore\Voices\Tokens\MSTTS_V110_zhCN_HuihuiM',
+              'Microsoft Huihui')
+    assert voice_for_text('你好世界', [ZIRA, HARUKA, huihui]) == huihui[0]
+
+
 def test_speak_on_thread_uses_japanese_voice_for_japanese_text(frame):
     from unittest.mock import Mock
     frame.voices = [ZIRA, HARUKA]
